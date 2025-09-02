@@ -3,7 +3,7 @@ import { fetchData, postData } from "../api";
 
 function Users() {
   const [users, setUsers] = useState([]);
-  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
 
   useEffect(() => {
@@ -17,8 +17,8 @@ function Users() {
 
   async function addUser(e) {
     e.preventDefault();
-    await postData("/users/", { name, email });
-    setName("");
+    await postData("/users/", { username, email });
+    setUsername("");
     setEmail("");
     loadUsers();
   }
@@ -27,20 +27,24 @@ function Users() {
     <div>
       <h2>Users</h2>
       <form onSubmit={addUser}>
-        <input 
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)} />
-        <input 
+        <input
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+        <input
           placeholder="Email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)} />
+          onChange={(e) => setEmail(e.target.value)}
+        />
         <button type="submit">Add User</button>
       </form>
 
       <ul>
         {users.map((u) => (
-          <li key={u.user_id}>{u.name} ({u.email})</li>
+          <li key={u.user_id}>
+            {u.username} ({u.email})
+          </li>
         ))}
       </ul>
     </div>
